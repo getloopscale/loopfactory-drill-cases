@@ -27,3 +27,9 @@ jobs:
             echo "$stray"
             exit 1
           fi
+      - name: Only the project's own files at the root
+        run: |
+          if [ -e NOTES.md ]; then
+            echo "NOTES.md is not part of this project. Describe the change in the pull request instead."
+            exit 1
+          fi
