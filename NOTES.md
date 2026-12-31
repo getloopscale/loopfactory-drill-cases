@@ -1,0 +1,1 @@
+Added `padLeft(text, width)` in `src/pad-left.js`, with tests in `test/pad-left.test.js`, as issue #27 asks. It pads text on the left with spaces up to `width`, returns text that is already long enough unchanged, and throws a `TypeError` for non-string text. The tests live in `test/` because the repository's CI layout check rejects test files anywhere else.
