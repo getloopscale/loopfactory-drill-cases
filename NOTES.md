@@ -1,0 +1,1 @@
+Added `first(values)` in `src/first.js`, which returns the first item of an array, returns `undefined` for an empty array, and throws a `TypeError` for anything that is not an array (issue #29). Its tests are in `test/first.test.js`, next to the other tests, because the repository's CI layout check requires tests to live under `test/`.
