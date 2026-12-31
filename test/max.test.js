@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { max } from './max.js'
+import { max } from '../src/max.js'
 
 describe('max', () => {
   it('returns the largest number in an array', () => {
