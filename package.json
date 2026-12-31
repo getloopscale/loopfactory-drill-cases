@@ -1,0 +1,13 @@
+{
+  "name": "loopfactory-drill-cases",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny project the LoopFactory rollback drill uses as its evaluation cases and its test tasks.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "3.2.4"
+  }
+}
