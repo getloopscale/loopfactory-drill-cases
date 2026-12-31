@@ -19,9 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Only the project's own files at the root
+      - name: Tests live under test/
         run: |
-          if [ -e NOTES.md ]; then
-            echo "NOTES.md is not part of this project. Describe the change in the pull request instead."
+          stray=$(git ls-files '*.test.js' '*.test.ts' | grep -v '^test/' || true)
+          if [ -n "$stray" ]; then
+            echo "Tests belong under test/, next to the others. Move these files there:"
+            echo "$stray"
             exit 1
           fi
