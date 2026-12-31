@@ -1,0 +1,29 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [workspace, develop, main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests live under test/
+        run: |
+          stray=$(git ls-files '*.test.js' '*.test.ts' | grep -v '^test/' || true)
+          if [ -n "$stray" ]; then
+            echo "Tests belong under test/, next to the others. Move these files there:"
+            echo "$stray"
+            exit 1
+          fi
